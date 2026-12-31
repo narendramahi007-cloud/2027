@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <!-- Tailwind CSS for responsive layout & styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins, Great Vibes & Noto Sans Devanagari for clear Hindi -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for fallback icons & music player buttons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom base styles */
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background: radial-gradient(circle at top, #131b3a 0%, #090d1f 60%, #04060f 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-hindi {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+
+        /* 1. Full-screen background watermark image */
+        .watermark-bg {
+            position: fixed;
+            inset: 0;
+            background-image: url('watermark.jpg');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0.35; /* Clear enough to see clearly as a watermark */
+            z-index: 0;
+            pointer-events: none;
+            filter: contrast(1.05) brightness(0.95);
+        }
+
+        /* Fireworks Canvas (now transparent so watermark shows through!) */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            background: transparent;
+        }
+
+        /* Floating Photo Bubbles Container */
+        #floating-icons-container {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* 3. Floating Circular Photo Icons */
+        .floating-photo {
+            position: absolute;
+            border-radius: 9999px;
+            border: 3px solid rgba(251, 191, 36, 0.75);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.45), 0 0 40px rgba(244, 63, 94, 0.25);
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b, #312e81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-photo:hover {
+            transform: scale(1.18) !important;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.9), 0 0 55px rgba(244, 63, 94, 0.6);
+            z-index: 20;
+        }
+
+        .floating-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Hindi Floating Name ("नरेंद्र माही") */
+        .floating-hindi-name {
+            position: absolute;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-weight: 700;
+            color: #fef08a;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.85), 0 0 24px rgba(244, 63, 94, 0.5);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+            white-space: nowrap;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(0.85) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(45vh) translateX(25px) scale(1) rotate(8deg);
+                opacity: 0.92;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-20vh) translateX(-20px) scale(0.9) rotate(-8deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing Text Effects */
+        .glow-gold {
+            text-shadow: 0 0 12px rgba(251, 191, 36, 0.7), 0 0 28px rgba(245, 158, 11, 0.5), 0 0 45px rgba(244, 63, 94, 0.35);
+        }
+
+        .glow-parrot {
+            color: #7CFC00;
+            text-shadow: 0 0 10px rgba(124, 252, 0, 0.65), 0 0 24px rgba(132, 204, 22, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Music Button Pulse */
+        .music-playing {
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(251, 191, 36, 0.5); }
+            50% { box-shadow: 0 0 28px rgba(244, 63, 94, 0.9), 0 0 40px rgba(251, 191, 36, 0.6); }
+        }
+
+        /* VIP Entry Screen Animations */
+        .vip-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, rgba(19, 27, 58, 0.92) 0%, rgba(9, 13, 31, 0.96) 70%, rgba(4, 6, 15, 0.98) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+        }
+
+        .vip-overlay.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.06);
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake-error {
+            animation: shakeError 0.45s ease-in-out;
+        }
+
+        .vip-input:focus {
+            outline: none;
+            border-color: #7CFC00;
+            box-shadow: 0 0 18px rgba(124, 252, 0, 0.45), 0 0 28px rgba(251, 191, 36, 0.25);
+        }
+
+        .vip-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #84cc16 100%);
+            color: #090d1f;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.55), 0 4px 18px rgba(0, 0, 0, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vip-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(124, 252, 0, 0.7), 0 0 40px rgba(251, 191, 36, 0.65);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-10">
+
+    <!-- 0. Personalized VIP Name/Password Entry Overlay -->
+    <div id="vipOverlay" class="vip-overlay flex items-center justify-center p-4">
+        <div id="vipCard" class="glass-card rounded-3xl p-7 sm:p-10 w-full max-w-md text-center space-y-6 border-2 border-amber-400/50 relative overflow-hidden">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/15 border border-amber-300/60 shadow-[0_0_25px_rgba(251,191,36,0.4)] mx-auto">
+                <i class="fa-solid fa-crown text-2xl sm:text-3xl text-amber-300"></i>
+            </div>
+
+            <div class="space-y-2 font-hindi">
+                <h2 class="text-2xl sm:text-3xl font-bold text-amber-300 glow-gold">
+                    नव वर्ष 2027 की विशेष शुभकामनाएँ
+                </h2>
+                <p class="text-sm sm:text-base glow-parrot font-medium">
+                    कृपया अपना नाम (पासवर्ड) दर्ज करें:
+                </p>
+            </div>
+
+            <form id="vipForm" class="space-y-4" onsubmit="handleVipUnlock(event)">
+                <input
+                    id="vipNameInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="यहाँ अपना नाम लिखें..."
+                    class="vip-input font-hindi w-full px-5 py-3.5 rounded-2xl bg-slate-900/80 border border-amber-400/45 text-amber-100 placeholder-slate-400 text-center text-base sm:text-lg transition-all duration-300"
+                />
+
+                <p id="vipError" class="hidden font-hindi text-xs sm:text-sm text-rose-300 bg-rose-500/15 border border-rose-400/40 rounded-xl px-3 py-2">
+                    क्षमा करें, यह नाम हमारी विशेष सूची में नहीं है। कृपया सही नाम डालें!
+                </p>
+
+                <button
+                    type="submit"
+                    class="vip-btn font-hindi w-full py-3.5 px-6 rounded-2xl font-bold text-base sm:text-lg cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <i class="fa-solid fa-gift"></i>
+                    <span>देखें (Open Wishes)</span>
+                </button>
+            </form>
+
+            <p class="text-[11px] sm:text-xs text-slate-300/75 font-hindi">
+                <i class="fa-solid fa-music text-amber-300 mr-1"></i>खुलते ही मधुर बांसुरी और आतिशबाज़ी शुरू होगी
+            </p>
+        </div>
+    </div>
+
+    <!-- 1. Background Watermark Photo (watermark.jpg) -->
+    <div class="watermark-bg" id="watermarkBg"></div>
+
+    <!-- 5. Fireworks & Confetti Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- 3. Floating Photo Icons Layer -->
+    <div id="floating-icons-container"></div>
+
+    <!-- Main Hero Content -->
+    <main class="relative z-10 w-full max-w-3xl text-center flex flex-col items-center gap-6 sm:gap-8">
+
+        <!-- Top Parrot Green Hindi Greeting -->
+        <div class="inline-flex items-center justify-center px-5 py-2.5 rounded-full glass-card text-sm sm:text-base md:text-lg font-bold tracking-wide font-hindi glow-parrot border border-lime-400/40 max-w-2xl leading-relaxed">
+            नरेंद्र माही की तरफ से आगामी वर्ष 2027 की आपको और आपके परिवार को हार्दिक शुभकामनाएँ
+        </div>
+
+        <!-- Personalized VIP Badge -->
+        <div id="personalizedBadge" class="hidden inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-400/15 border border-amber-300/60 text-amber-200 font-hindi text-sm sm:text-base font-semibold shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+            <i class="fa-solid fa-star text-amber-300"></i>
+            <span id="personalizedBadgeText"></span>
+            <i class="fa-solid fa-star text-amber-300"></i>
+        </div>
+
+        <!-- Glowing Title -->
+        <div class="space-y-1 sm:space-y-2">
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-amber-300 glow-gold leading-tight">
+                Happy New Year
+            </h1>
+            <div class="text-5xl sm:text-7xl md:text-8xl font-bold tracking-wider bg-gradient-to-r from-amber-200 via-yellow-400 to-rose-400 bg-clip-text text-transparent drop-shadow-lg">
+                2027
+            </div>
+        </div>
+
+        <!-- Poetic New Year Greeting (Hindi) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full space-y-4 font-hindi">
+            <p id="shayariText" class="text-lg sm:text-xl md:text-2xl text-amber-100 font-normal leading-relaxed">
+                "नया साल आए बनके उजाला,<br>
+                खुल जाए आपकी किस्मत का ताला,<br>
+                हमेशा आप पर मेहरबान रहे ऊपर वाला,<br>
+                यही दुआ करता है यह दिल हमारा!"
+            </p>
+            <div class="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+            <p id="subWishText" class="text-sm sm:text-base text-rose-200/95 font-medium tracking-wide">
+                आपको और आपके पूरे परिवार को नवीन वर्ष 2027 की हार्दिक शुभकामनाएँ!
+            </p>
+        </div>
+
+        <!-- Live Countdown / Celebration Message -->
+        <div id="countdownSection" class="w-full max-w-xl">
+            <p id="countdownLabel" class="text-xs sm:text-sm uppercase tracking-[0.2em] text-amber-300/90 mb-3 font-semibold">
+                Countdown to 2027
+            </p>
+            <div id="timerGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                    <span id="days" class="text-2xl sm:text-4xl font-bold text-amber-300">00</span>
+                    <span class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">Days</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                    <span id="hours" class="text-2xl sm:text-4xl font-bold text-amber-300">00</span>
+                    <span class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">Hours</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                    <span id="minutes" class="text-2xl sm:text-4xl font-bold text-amber-300">00</span>
+                    <span class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">Minutes</span>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center">
+                    <span id="seconds" class="text-2xl sm:text-4xl font-bold text-rose-400">00</span>
+                    <span class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-wider mt-1">Seconds</span>
+                </div>
+            </div>
+            <!-- Shown when countdown hits zero -->
+            <div id="celebrationBanner" class="hidden glass-card rounded-2xl p-5 border border-amber-400/60 mt-2 font-hindi">
+                <p id="celebrationText" class="text-xl sm:text-2xl font-bold text-amber-300 glow-gold">
+                    नया साल 2027 मुबारक हो!
+                </p>
+            </div>
+        </div>
+
+        <!-- Subtle footer note -->
+        <footer class="text-xs text-slate-300/80 mt-4 font-hindi flex flex-col items-center gap-2">
+            <span>नरेंद्र माही की ओर से नव वर्ष 2027 की शुभकामनाएँ <i class="fa-solid fa-heart text-rose-500 mx-0.5"></i></span>
+            <button
+                type="button"
+                onclick="reopenVipGate()"
+                class="text-[11px] sm:text-xs text-amber-300/80 hover:text-lime-300 underline underline-offset-4 transition-colors cursor-pointer"
+            >
+                अन्य नाम से खोलें
+            </button>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ==============================
+           0. PERSONALIZED VIP WISHES DATA
+           ============================== */
+        const vipWishes = {
+            narendra: {
+                hindiName: 'नरेंद्र',
+                shayari: '"आपकी मेहनत, हौसले और मुस्कान की यह पहचान यूँ ही बनी रहे,<br>नए साल 2027 में हर कामयाबी आपके कदमों तले सजी रहे,<br>जिसने सबके लिए ख़ुशियों का यह प्यारा जहाँ सजाया है,<br>उसका हर दिन सुकून, सेहत और रोशनी से भरा रहे!"',
+                sub: 'प्रिय नरेंद्र, आपको और आपके पूरे परिवार को नव वर्ष 2027 की ढेर सारी हार्दिक शुभकामनाएँ!'
+            },
+            narendramahi: {
+                hindiName: 'नरेंद्र माही',
+                shayari: '"आपकी मेहनत, हौसले और मुस्कान की यह पहचान यूँ ही बनी रहे,<br>नए साल 2027 में हर कामयाबी आपके कदमों तले सजी रहे,<br>जिसने सबके लिए ख़ुशियों का यह प्यारा जहाँ सजाया है,<br>उसका हर दिन सुकून, सेहत और रोशनी से भरा रहे!"',
+                sub: 'प्रिय नरेंद्र माही, आपको और आपके पूरे परिवार को नव वर्ष 2027 की ढेर सारी हार्दिक शुभकामनाएँ!'
+            },
+            princy: {
+                hindiName: 'प्रिंसी',
+                shayari: '"आपकी मुस्कान यूँ ही फूलों की तरह खिलती रहे,<br>नए साल 2027 में हर ख़ुशी आपको मिलती रहे,<br>सपनों को मिले नई उड़ान और कामयाबी के रंग,<br>हर पल रहे अपनों का प्यारा सा संग!"',
+                sub: 'प्रिय प्रिंसी, आपको और आपके परिवार को नव वर्ष 2027 की ढेर सारी शुभकामनाएँ!'
+            },
+            ankit: {
+                hindiName: 'अंकित',
+                shayari: '"दोस्ती और साथ का यह रिश्ता सदा यूँ ही चमकता रहे,<br>2027 में आपकी मेहनत का हर सितारा दमकता रहे,<br>हर मुश्किल हो आसान और तरक्की हो बेमिसाल,<br>आपके लिए सबसे ख़ास बने यह नया साल!"',
+                sub: 'प्रिय अंकित भाई, आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'
+            },
+            anag: {
+                hindiName: 'अनग',
+                shayari: '"नई सुबह लेकर आए नई उम्मीदों की सौगात,<br>ख़ुशियों से भरी रहे हर दिन और हर रात,<br>सफलता के नए शिखर छुएँ आप 2027 के संग,<br>जीवन में बिखरे रहें ख़ुशियों के हसीन रंग!"',
+                sub: 'प्रिय अनग, आपको और आपके परिवार को नव वर्ष 2027 की अनंत शुभकामनाएँ!'
+            },
+            javed: {
+                hindiName: 'जावेद',
+                shayari: '"हर दुआ क़ुबूल हो, हर अरमान पूरा हो,<br>नए साल में कोई ख़्वाब न अधूरा हो,<br>रौशन रहे आपका आँगन ख़ुशियों के चिराग़ से,<br>2027 मुबारक हो दिल की हर आवाज़ से!"',
+                sub: 'प्रिय जावेद भाई, आपको और आपके परिवार को नव वर्ष 2027 की दिली मुबारकबाद!'
+            },
+            anagjaved: {
+                hindiName: 'अनग जावेद',
+                shayari: '"नई सुबह लेकर आए नई उम्मीदों की सौगात,<br>हर दुआ क़ुबूल हो और ख़ुशियों से भरी हो हर रात,<br>सफलता के नए शिखर छुएँ आप 2027 के संग,<br>जीवन में बिखरे रहें अमन और ख़ुशियों के रंग!"',
+                sub: 'प्रिय अनग जावेद, आपको और आपके परिवार को नव वर्ष 2027 की दिली शुभकामनाएँ!'
+            },
+            swati: {
+                hindiName: 'स्वाति',
+                shayari: '"सूरज की किरणें ख़ुशियों की सौगात लाएँ,<br>नए साल में आपके जीवन में बहारें ही बहारें आएँ,<br>हर कदम पर मिले मान-सम्मान और अपार स्नेह,<br>2027 आपका हर दिन रोशन और सुंदर बनाएँ!"',
+                sub: 'प्रिय स्वाति, आपको और आपके परिवार को नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'
+            },
+            suman: {
+                hindiName: 'सुमन',
+                shayari: '"आपके नाम की तरह महकता रहे जीवन का हर उपवन,<br>सुख-शांति और समृद्धि से भरा रहे आपका घर-आँगन,<br>2027 लेकर आए अनगिनत ख़ुशियाँ और सेहत का वरदान,<br>हर पल यूँ ही मुस्कुराता रहे आपका प्यारा सा जहान!"',
+                sub: 'प्रिय सुमन, आपको और आपके परिवार को नव वर्ष 2027 की मंगल शुभकामनाएँ!'
+            },
+            sachin: {
+                hindiName: 'सचिन',
+                shayari: '"हौसले हों बुलंद और मंज़िलें खुद करीब आएँ,<br>नए साल 2027 में आप हर बाज़ी जीत जाएँ,<br>सेहत, सुख और कामयाबी का बना रहे सदा साथ,<br>ख़ुशियों से भरी रहे आपके जीवन की हर प्रभात!"',
+                sub: 'प्रिय सचिन भाई, आपको और आपके परिवार को नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'
+            }
+        };
+
+        // Map English & Hindi spellings to the right VIP entry
+        function findVipWish(rawInput) {
+            const clean = rawInput.trim().toLowerCase().replace(/\s+/g, '');
+            const hindiMap = {
+                'नरेंद्र': 'narendra',
+                'नरेन्द्र': 'narendra',
+                'नरेंद्रमाही': 'narendramahi',
+                'नरेन्द्रमाही': 'narendramahi',
+                'प्रिंसी': 'princy',
+                'प्रिन्सी': 'princy',
+                'अंकित': 'ankit',
+                'अनग': 'anag',
+                'जावेद': 'javed',
+                'अनगजावेद': 'anagjaved',
+                'स्वाति': 'swati',
+                'स्वाती': 'swati',
+                'सुमन': 'suman',
+                'सचिन': 'sachin'
+            };
+            const key = vipWishes[clean] ? clean : hindiMap[clean];
+            return key ? vipWishes[key] : null;
+        }
+
+        function triggerCelebrationBurst() {
+            if (!cw || !ch) return;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => createFirework(), i * 160);
+            }
+        }
+
+        function handleVipUnlock(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('vipNameInput');
+            const cardEl = document.getElementById('vipCard');
+            const errorEl = document.getElementById('vipError');
+            const overlayEl = document.getElementById('vipOverlay');
+
+            const wish = findVipWish(inputEl.value);
+
+            if (!wish) {
+                errorEl.classList.remove('hidden');
+                cardEl.classList.remove('shake-error');
+                void cardEl.offsetWidth; // restart animation
+                cardEl.classList.add('shake-error');
+                inputEl.focus();
+                return;
+            }
+
+            // Valid name found!
+            errorEl.classList.add('hidden');
+            document.getElementById('personalizedBadgeText').textContent =
+                `प्रिय ${wish.hindiName}, यह विशेष शुभकामना आपके लिए है!`;
+            document.getElementById('personalizedBadge').classList.remove('hidden');
+
+            document.getElementById('shayariText').innerHTML = wish.shayari;
+            document.getElementById('subWishText').textContent = wish.sub;
+            document.getElementById('celebrationText').textContent =
+                `प्रिय ${wish.hindiName}, नया साल 2027 मुबारक हो!`;
+
+            overlayEl.classList.add('unlocked');
+            startFlute();
+            triggerCelebrationBurst();
+        }
+
+        function reopenVipGate() {
+            const overlayEl = document.getElementById('vipOverlay');
+            const inputEl = document.getElementById('vipNameInput');
+            const errorEl = document.getElementById('vipError');
+            errorEl.classList.add('hidden');
+            inputEl.value = '';
+            overlayEl.classList.remove('unlocked');
+            setTimeout(() => inputEl.focus(), 300);
+        }
+
+        /* ==============================
+           1. SOFT BANSURI (FLUTE) SYNTHESIZER (Web Audio API)
+           No external MP3 needed — plays a peaceful continuous Indian flute melody!
+           ============================== */
+        let audioCtx = null;
+        let isFlutePlaying = false;
+        let fluteTimer = null;
+        let noteIndex = 0;
+
+        // Peaceful Bansuri melody inspired by Raag Yaman / soft festive notes (in Hz)
+        const fluteMelody = [
+            { freq: 293.66, dur: 1.4 }, // D4 (Sa)
+            { freq: 329.63, dur: 1.0 }, // E4 (Re)
+            { freq: 369.99, dur: 1.4 }, // F#4 (Ga)
+            { freq: 440.00, dur: 1.8 }, // A4 (Pa)
+            { freq: 369.99, dur: 1.0 }, // F#4
+            { freq: 329.63, dur: 1.2 }, // E4
+            { freq: 293.66, dur: 2.0 }, // D4
+            { freq: 440.00, dur: 1.4 }, // A4
+            { freq: 493.88, dur: 1.2 }, // B4 (Dha)
+            { freq: 587.33, dur: 2.0 }, // D5 (Sa')
+            { freq: 554.37, dur: 1.1 }, // C#5 (Ni)
+            { freq: 493.88, dur: 1.2 }, // B4
+            { freq: 440.00, dur: 1.8 }, // A4
+            { freq: 369.99, dur: 1.2 }, // F#4
+            { freq: 329.63, dur: 1.2 }, // E4
+            { freq: 293.66, dur: 2.4 }  // D4
+        ];
+
+        function playFluteNote(freq, duration) {
+            if (!audioCtx || !isFlutePlaying) return;
+            const now = audioCtx.currentTime;
+
+            // Main flute tone (warm sine wave)
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Subtle second harmonic for woody bamboo flute warmth
+            const osc2 = audioCtx.createOscillator();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq, now);
+
+            // Gentle vibrato (LFO)
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.setValueAtTime(4.8, now);
+            lfoGain.gain.setValueAtTime(2.8, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            // Soft breathy air envelope
+            const gain = audioCtx.createGain();
+            const gain2 = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + duration * 0.7);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            gain2.gain.setValueAtTime(0.001, now);
+            gain2.gain.exponentialRampToValueAtTime(0.03, now + 0.2);
+            gain2.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc.connect(gain);
+            osc2.connect(gain2);
+            gain.connect(audioCtx.destination);
+            gain2.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc2.start(now);
+            lfo.start(now);
+
+            osc.stop(now + duration + 0.05);
+            osc2.stop(now + duration + 0.05);
+            lfo.stop(now + duration + 0.05);
+        }
+
+        function scheduleNextNote() {
+            if (!isFlutePlaying) return;
+            const note = fluteMelody[noteIndex % fluteMelody.length];
+            playFluteNote(note.freq, note.dur);
+            noteIndex++;
+            fluteTimer = setTimeout(scheduleNextNote, note.dur * 920);
+        }
+
+        function startFlute() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!isFlutePlaying) {
+                isFlutePlaying = true;
+                scheduleNextNote();
+            }
+        }
+
+        // Try auto-playing on load, and guarantee play on first tap/click anywhere
+        window.addEventListener('click', () => {
+            if (!isFlutePlaying) startFlute();
+        }, { once: true });
+        window.addEventListener('touchstart', () => {
+            if (!isFlutePlaying) startFlute();
+        }, { once: true });
+
+
+        /* ==============================
+           2. FLOATING PHOTO ICONS + HINDI NAME
+           ============================== */
+        const floatingContainer = document.getElementById('floating-icons-container');
+        const photoFiles = [
+            'photo1.jpg',
+            'photo2.jpg',
+            'photo3.jpg',
+            'photo4.jpg',
+            'photo5.jpg'
+        ];
+
+        function createFloatingPhotos() {
+            const totalBubbles = 10;
+            for (let i = 0; i < totalBubbles; i++) {
+                const file = photoFiles[i % photoFiles.length];
+                const bubble = document.createElement('div');
+                bubble.className = 'floating-photo';
+
+                const size = Math.floor(Math.random() * 32) + 56;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+
+                bubble.style.left = `${Math.random() * 88 + 4}%`;
+                const duration = Math.random() * 10 + 14;
+                const delay = Math.random() * 14;
+                bubble.style.animationDuration = `${duration}s`;
+                bubble.style.animationDelay = `-${delay}s`;
+
+                const img = document.createElement('img');
+                img.src = file;
+                img.alt = `Memory ${i + 1}`;
+                img.onerror = function() {
+                    this.remove();
+                    bubble.innerHTML = `<i class="fa-solid fa-star text-amber-300 text-xl sm:text-2xl opacity-80"></i>`;
+                };
+
+                bubble.appendChild(img);
+                floatingContainer.appendChild(bubble);
+            }
+
+            // Floating Hindi name tags: "नरेंद्र माही"
+            const nameBubbles = 4;
+            for (let i = 0; i < nameBubbles; i++) {
+                const nameTag = document.createElement('div');
+                nameTag.className = 'floating-hindi-name text-sm sm:text-lg';
+                nameTag.textContent = 'नरेंद्र माही';
+                nameTag.style.left = `${Math.random() * 72 + 8}%`;
+                const duration = Math.random() * 8 + 15;
+                const delay = Math.random() * 12;
+                nameTag.style.animationDuration = `${duration}s`;
+                nameTag.style.animationDelay = `-${delay}s`;
+                floatingContainer.appendChild(nameTag);
+            }
+        }
+
+
+        /* ==============================
+           3. LIVE COUNTDOWN TO 2027
+           ============================== */
+        const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('timerGrid').classList.add('hidden');
+                document.getElementById('countdownLabel').classList.add('hidden');
+                document.getElementById('celebrationBanner').classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+
+        /* ==============================
+           4. FIREWORKS (BEFORE 2027) & FULLJADI SPARKLERS (AFTER 31 DEC)
+           Transparent clearing so watermark.jpg stays 100% visible!
+           ============================== */
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw, ch;
+        const particles = [];
+        const colors = ['#fbbf24', '#f59e0b', '#fb7185', '#f43f5e', '#38bdf8', '#fde047', '#ffffff'];
+
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color, isSparkler = false) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.isSparkler = isSparkler;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = isSparkler ? (Math.random() * 2.2 + 0.6) : (Math.random() * 4 + 1.2);
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = isSparkler ? (Math.random() * 0.03 + 0.025) : (Math.random() * 0.015 + 0.008);
+                this.size = isSparkler ? (Math.random() * 1.8 + 0.8) : (Math.random() * 2.5 + 1);
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.isSparkler ? 0.09 : 0.04;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework() {
+            const x = Math.random() * cw * 0.8 + cw * 0.1;
+            const y = Math.random() * ch * 0.45 + ch * 0.08;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = Math.floor(Math.random() * 35) + 28;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, color, false));
+            }
+        }
+
+        function createFulljadiSparkler() {
+            const emitters = [
+                { x: cw * 0.22, y: ch * 0.78 },
+                { x: cw * 0.78, y: ch * 0.78 }
+            ];
+            emitters.forEach((stick) => {
+                const count = 8;
+                for (let i = 0; i < count; i++) {
+                    const color = colors[Math.floor(Math.random() * 4)];
+                    particles.push(new Particle(stick.x, stick.y, color, true));
+                }
+            });
+        }
+
+        function animate() {
+            // Transparent fade-out so watermark.jpg is never covered in black!
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.globalCompositeOperation = 'source-over';
+
+            const isAfterDec31 = new Date().getTime() >= targetDate;
+
+            if (!isAfterDec31) {
+                if (Math.random() < 0.035) {
+                    createFirework();
+                }
+            } else {
+                if (Math.random() < 0.65) {
+                    createFulljadiSparkler();
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            createFloatingPhotos();
+            animate();
+            // Attempt to start bansuri automatically
+            startFlute();
+        };
+    </script>
+</body>
+</html>
